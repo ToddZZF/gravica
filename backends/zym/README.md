@@ -64,5 +64,5 @@ short version:
   builds with the R1 opaque-atom engine (`f1fafd0`+) cancel natively, and the
   adapter detects this and leaves `together()/cancel()` untouched.
 
-Known gaps and performance results are in
-`~/Code/zym/docs/compare/benchmark-2026-12-03-gravica-zym-backend.md`.
+Known gaps and performance results are in the Zym repository under
+`docs/compare/benchmark-2026-12-03-gravica-zym-backend.md`.
