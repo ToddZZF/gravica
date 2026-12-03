@@ -67,8 +67,10 @@ uv run benchmarks/plot_benchmarks.py   # Generate charts
 ## Benchmarks: Symbolica vs Zym backend
 
 Gravica can also run on [Zym](https://github.com/ToddZZF/zym) through the
-upper-layer adapter in [`backends/zym`](backends/zym). The adapter shadows the
-`symbolica` import, so neither Gravica's core nor Zym's source needs to change.
+upper-layer adapter in [`backends/zym_backend`](backends/zym_backend); setup
+and validation scripts are in [`backends/zym`](backends/zym). The adapter
+shadows the `symbolica` import, so neither Gravica's core nor Zym's source
+needs to change.
 
 Measurements use the same machine, metrics and benchmark script as above.
 Each backend was run 6 times as a fresh process; each run is one warmup plus
@@ -101,16 +103,21 @@ the median of 3 timed runs with GC disabled. The charts show the median of the
 > full test suite (77 tests, including Kerr and Reissner–Nordström) passes.
 
 The complete report, including revision history and the remaining Zym feature
-gaps, is in the Zym repository:
-[`docs/compare/benchmark-2026-12-03-gravica-zym-backend.md`](https://github.com/ToddZZF/zym/blob/main/docs/compare/benchmark-2026-12-03-gravica-zym-backend.md).
+gaps, is in the Zym repository at
+`docs/compare/benchmark-2026-12-03-gravica-zym-backend.md`.
 
 ### Reproduce
 
 ```bash
-# See backends/zym/README.md for the Python 3.14 + Zym wheel setup.
-uv run python benchmarks/run_benchmarks.py             # Symbolica baseline
-PYTHONPATH=backends/zym_backend uv run python benchmarks/run_benchmarks.py  # Zym
-uv run python benchmarks/plot_zym_comparison.py        # Generate the charts above
+# Symbolica baseline (Gravica's default environment)
+uv run python benchmarks/run_benchmarks.py
+
+# Zym backend: Python 3.14 environment + optimized wheel, see
+# backends/zym/README.md for the exact setup commands
+PYTHONPATH=backends/zym_backend .venv-bench/bin/python benchmarks/run_benchmarks.py
+
+# Charts (read benchmarks/results_zym_vs_symbolica.json; no Zym install needed)
+uv run python benchmarks/plot_zym_comparison.py
 ```
 
 ## Architecture
