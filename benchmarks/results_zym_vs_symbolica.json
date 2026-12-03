@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "date": "2026-12-03",
+    "host": "AMD Ryzen 7 8845H (8C/16T), Linux/WSL2",
+    "runs_per_backend": 6,
+    "timing": "median of 6 fresh-process runs; each run is warmup + median of 3 with GC disabled",
+    "symbolica": "1.4.0",
+    "zym": "0.1.0",
+    "zym_commit": "b80fc4f",
+    "speedup": "symbolica / zym (higher = zym faster)"
+  },
+  "minkowski": {
+    "metric_inverse": {
+      "symbolica": 0.000171589,
+      "zym": 7.1208e-05,
+      "speedup": 2.4097
+    },
+    "christoffel": {
+      "symbolica": 0.000259258,
+      "zym": 0.000113255,
+      "speedup": 2.2891
+    },
+    "riemann": {
+      "symbolica": 0.000540115,
+      "zym": 0.000263916,
+      "speedup": 2.0465
+    },
+    "ricci": {
+      "symbolica": 2.0813e-05,
+      "zym": 1.2753e-05,
+      "speedup": 1.6319
+    },
+    "ricci_scalar": {
+      "symbolica": 5.205e-06,
+      "zym": 4.123e-06,
+      "speedup": 1.2626
+    },
+    "einstein": {
+      "symbolica": 4.594e-05,
+      "zym": 1.9566e-05,
+      "speedup": 2.348
+    },
+    "weyl": {
+      "symbolica": 0.003391127,
+      "zym": 0.001277927,
+      "speedup": 2.6536
+    }
+  },
+  "schwarzschild": {
+    "metric_inverse": {
+      "symbolica": 0.000360826,
+      "zym": 0.000323582,
+      "speedup": 1.1151
+    },
+    "christoffel": {
+      "symbolica": 0.000600832,
+      "zym": 0.000371686,
+      "speedup": 1.6165
+    },
+    "riemann": {
+      "symbolica": 0.00159675,
+      "zym": 0.001024044,
+      "speedup": 1.5593
+    },
+    "ricci": {
+      "symbolica": 6.4765e-05,
+      "zym": 7.6908e-05,
+      "speedup": 0.8421
+    },
+    "ricci_scalar": {
+      "symbolica": 9.477e-06,
+      "zym": 6.783e-06,
+      "speedup": 1.3973
+    },
+    "einstein": {
+      "symbolica": 4.7013e-05,
+      "zym": 2.426e-05,
+      "speedup": 1.9379
+    },
+    "weyl": {
+      "symbolica": 0.004587369,
+      "zym": 0.002021295,
+      "speedup": 2.2695
+    }
+  },
+  "flrw": {
+    "metric_inverse": {
+      "symbolica": 0.000406376,
+      "zym": 0.000437338,
+      "speedup": 0.9292
+    },
+    "christoffel": {
+      "symbolica": 0.000643296,
+      "zym": 0.000483234,
+      "speedup": 1.3312
+    },
+    "riemann": {
+      "symbolica": 0.001813844,
+      "zym": 0.001253361,
+      "speedup": 1.4472
+    },
+    "ricci": {
+      "symbolica": 0.000154082,
+      "zym": 0.000119998,
+      "speedup": 1.284
+    },
+    "ricci_scalar": {
+      "symbolica": 9.8568e-05,
+      "zym": 0.000164762,
+      "speedup": 0.5982
+    },
+    "einstein": {
+      "symbolica": 0.000308995,
+      "zym": 0.000350557,
+      "speedup": 0.8814
+    },
+    "weyl": {
+      "symbolica": 0.005673182,
+      "zym": 0.004190174,
+      "speedup": 1.3539
+    }
+  }
+}

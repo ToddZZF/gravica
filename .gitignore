@@ -14,3 +14,7 @@ wheels/
 
 # Sphinx docs
 docs/_build/
+
+# Local benchmark runs
+bench-runs/
+.venv-bench/

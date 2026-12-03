@@ -64,6 +64,55 @@ uv run benchmarks/run_benchmarks.py    # Run benchmarks
 uv run benchmarks/plot_benchmarks.py   # Generate charts
 ```
 
+## Benchmarks: Symbolica vs Zym backend
+
+Gravica can also run on [Zym](https://github.com/ToddZZF/zym) through the
+upper-layer adapter in [`backends/zym`](backends/zym). The adapter shadows the
+`symbolica` import, so neither Gravica's core nor Zym's source needs to change.
+
+Measurements use the same machine, metrics and benchmark script as above.
+Each backend was run 6 times as a fresh process; each run is one warmup plus
+the median of 3 timed runs with GC disabled. The charts show the median of the
+6 invocation medians.
+
+### Speedup Heatmap
+
+![Symbolica vs Zym Speedup Heatmap](docs/bench_zym_heatmap.png)
+
+### Absolute Time Comparison
+
+![Symbolica vs Zym Time Comparison](docs/bench_zym_time_comparison.png)
+
+### Summary
+
+| Computation | Minkowski | Schwarzschild | FLRW |
+|---|---|---|---|
+| Metric Inverse | **2.41x** | **1.12x** | 0.93x |
+| Christoffel | **2.29x** | **1.62x** | **1.33x** |
+| Riemann | **2.05x** | **1.56x** | **1.45x** |
+| Ricci | **1.63x** | 0.84x | **1.28x** |
+| Ricci Scalar | **1.26x** | **1.40x** | 0.60x |
+| Einstein | **2.35x** | **1.94x** | 0.88x |
+| Weyl | **2.65x** | **2.27x** | **1.35x** |
+
+> Values are `Symbolica / Zym`; greater than 1 means Zym is faster. The
+> 21-row geometric mean is **1.47x** (Minkowski 2.04x, Schwarzschild 1.47x,
+> FLRW 1.07x). All 1827 tensor components match Symbolica numerically, and the
+> full test suite (77 tests, including Kerr and Reissner–Nordström) passes.
+
+The complete report, including revision history and the remaining Zym feature
+gaps, is in the Zym repository:
+[`docs/compare/benchmark-2026-12-03-gravica-zym-backend.md`](https://github.com/ToddZZF/zym/blob/main/docs/compare/benchmark-2026-12-03-gravica-zym-backend.md).
+
+### Reproduce
+
+```bash
+# See backends/zym/README.md for the Python 3.14 + Zym wheel setup.
+uv run python benchmarks/run_benchmarks.py             # Symbolica baseline
+PYTHONPATH=backends/zym_backend uv run python benchmarks/run_benchmarks.py  # Zym
+uv run python benchmarks/plot_zym_comparison.py        # Generate the charts above
+```
+
 ## Architecture
 
 ```
